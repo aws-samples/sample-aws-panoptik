@@ -1,0 +1,61 @@
+# Local-only docs (not committed)
+CLAUDE.md
+TODO.md
+LEARNING.md
+WORKFLOW.md
+CONTEXT.md
+research/
+docs/
+.playwright-mcp/
+UI-TEST-PLAN.md
+# Test screenshots (not the branding images)
+test*.png
+wave*.png
+drift*.png
+inc-*.png
+!github-header.png
+!frontend/public/nav-ico.png
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+.next/
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.production
+frontend/.env.production
+!.env.example
+backend/accounts.dev.json
+backend/accounts.*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Claude Code
+.claude/
+
+# Test artifacts
+test*.md

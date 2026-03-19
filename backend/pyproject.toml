@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panoptik-backend"
+version = "0.1.0"
+description = "AWS Panoptik backend API"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.135.1",
+    "starlette>=0.49.1",
+    "uvicorn[standard]==0.34.0",
+    "redis[hiredis]==5.2.1",
+    "pydantic==2.10.6",
+    "pydantic-settings==2.7.1",
+    "python-json-logger==3.2.1",
+    "boto3>=1.35.0",
+    "apscheduler>=3.10.0,<4.0.0",
+    "slowapi>=0.1.9",
+    "PyJWT[crypto]>=2.8.0",
+    "httpx>=0.27.0",
+    "cryptography>=42.0.0",
+    "PyYAML>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.3",
+    "httpx==0.28.1",
+    "ruff==0.9.7",
+    "mypy==1.15.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "SIM"]
+ignore = ["B008"]  # Allow Depends() in function defaults — standard FastAPI pattern
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["redis.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["apscheduler.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["slowapi.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["yaml.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["jwt.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
