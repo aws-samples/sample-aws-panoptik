@@ -32,7 +32,6 @@ No more tab-juggling between 14 AWS consoles. No more "wait, which region was th
 - **Security** -- Security Hub findings, encryption status, public access checks, IAM roles, security groups
 - **Dependencies** -- Cytoscape.js graph with VPC compound nodes and ELK hierarchical layout
 - **Blast Radius** -- Downstream impact analysis with criticality scoring and severity ranking
-- **Network Path** -- VPC, Subnet, Security Group, and Resource hierarchy tracing
 - **History** -- AWS Config history with diff view
 - **Drift** -- CloudFormation drift detection with red/green diff highlighting
 
@@ -84,7 +83,7 @@ No more tab-juggling between 14 AWS consoles. No more "wait, which region was th
 
 ### Local Development Requirements
 
-- Node.js 20+
+- Node.js 22+
 - Python 3.12+
 - Docker and Docker Compose (for Redis)
 - AWS CLI configured with credentials
@@ -100,7 +99,7 @@ ALB --> ECS Fargate (FastAPI + uvicorn)
    +---------+---------+
    |         |         |
  Redis    DynamoDB   Background Workers (APScheduler)
-(cache)   (config)         |
+(cache)  (storage)         |
               +------------+------------+
               |            |            |
          AWS Config   Cost Explorer  CloudWatch/Security Hub
@@ -117,7 +116,7 @@ docker compose up -d
 cd backend
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 uvicorn src.main:app --reload
 
 # Frontend (Vite on :5173)
@@ -154,7 +153,7 @@ Supported environments: `dev`, `staging`, `prod`.
 
 ## Tech Stack
 
-- **Frontend:** Vite + React 19 + TypeScript + shadcn/ui + Tailwind CSS v4
+- **Frontend:** Vite + React 19 + TypeScript + Tailwind CSS v4
 - **Map:** MapLibre GL JS
 - **Graph:** Cytoscape.js + ELK.js
 - **Charts:** Recharts
@@ -166,7 +165,7 @@ Supported environments: `dev`, `staging`, `prod`.
 - **Backend:** Python 3.12 + FastAPI + boto3
 - **Cache:** Redis (ElastiCache in production)
 - **IaC:** CloudFormation (nested stacks)
-- **Auth:** Cognito + IAM Identity Center (SSO)
+- **Auth:** Amazon Cognito
 
 ## Security
 
